@@ -1,0 +1,237 @@
+{
+  "appName": {
+    "message": "避错"
+  },
+  "appDescription": {
+    "message": "如果我知道会死在哪里，那么我一辈子都不会去到那里"
+  },
+  "generalSettings": {
+    "message": "通用配置"
+  },
+  "dailySettings": {
+    "message": "日常配置"
+  },
+  "holidaySettings": {
+    "message": "节日配置"
+  },
+  "addRule": {
+    "message": "添加规则"
+  },
+  "ruleName": {
+    "message": "规则名称"
+  },
+  "websites": {
+    "message": "网站列表"
+  },
+  "timeWindow": {
+    "message": "时间窗口"
+  },
+  "timeTo": {
+    "message": "至"
+  },
+  "accessFrequency": {
+    "message": "访问频次"
+  },
+  "perHour": {
+    "message": "次/小时"
+  },
+  "dailyDuration": {
+    "message": "每日时长"
+  },
+  "minutes": {
+    "message": "分钟"
+  },
+  "reminderMessages": {
+    "message": "提醒文字配置"
+  },
+  "addMessage": {
+    "message": "添加提醒"
+  },
+  "import": {
+    "message": "导入"
+  },
+  "export": {
+    "message": "导出"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "blockedTitle": {
+    "message": "访问受限"
+  },
+  "blockedMessage": {
+    "message": "避开此网站，专注正确之事"
+  },
+  "closeTab": {
+    "message": "关闭页签"
+  },
+  "continueAccess": {
+    "message": "继续访问"
+  },
+  "generalRule": {
+    "message": "通用规则"
+  },
+  "dailyRules": {
+    "message": "日常规则配置"
+  },
+  "holidayRules": {
+    "message": "节日规则配置"
+  },
+  "websitesPlaceholder": {
+    "message": "每行一个网站，支持通配符"
+  },
+  "reminderPlaceholder": {
+    "message": "输入提醒文字"
+  },
+  "confirm": {
+    "message": "确认"
+  },
+  "weekdaysLabel": {
+    "message": "生效日期"
+  },
+  "dateStart": {
+    "message": "开始日期"
+  },
+  "dateEnd": {
+    "message": "结束日期"
+  },
+  "fetchHolidays": {
+    "message": "获取节假日"
+  },
+  "exportTitle": {
+    "message": "导出规则"
+  },
+  "importTitle": {
+    "message": "导入规则"
+  },
+  "importError": {
+    "message": "导入失败：JSON格式错误"
+  },
+  "deleteConfirm": {
+    "message": "确定要删除这个规则吗？"
+  },
+  "deleteReminderConfirm": {
+    "message": "确定要删除这个提醒吗？"
+  },
+  "fetchingHolidays": {
+    "message": "获取"
+  },
+  "yearHolidays": {
+    "message": "年节假日信息"
+  },
+  "dataManagement": {
+    "message": "访问数据管理"
+  },
+  "clearDataBtn": {
+    "message": "一键清空当日访问数据"
+  },
+  "clearDataInfo": {
+    "message": "清空后所有受限网站的访问计数将归零，重新开始统计"
+  },
+  "clearDataSuccess": {
+    "message": "访问数据已清空"
+  },
+  "clearDataError": {
+    "message": "清空数据失败"
+  },
+  "clearingData": {
+    "message": "清空中..."
+  },
+  "textInput": {
+    "message": "文本输入"
+  },
+  "fileImport": {
+    "message": "文件导入"
+  },
+  "selectFile": {
+    "message": "点击选择文件或拖拽文件到这里"
+  },
+  "noFileSelected": {
+    "message": "未选择文件"
+  },
+  "downloadSuccess": {
+    "message": "文件下载成功"
+  },
+  "copySuccess": {
+    "message": "已复制到剪贴板"
+  },
+  "importSuccess": {
+    "message": "导入成功"
+  },
+  "noImportData": {
+    "message": "请输入或选择要导入的数据"
+  },
+  "fileReadError": {
+    "message": "读取文件失败"
+  },
+  "invalidFile": {
+    "message": "请选择JSON文件"
+  },
+  "exportPreview": {
+    "message": "规则数据预览："
+  },
+  "copyToClipboard": {
+    "message": "复制到剪贴板"
+  },
+  "downloadJSON": {
+    "message": "下载JSON文件"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "confirmImport": {
+    "message": "确认导入"
+  },
+
+  "supportAuthor": {
+    "message": "赞助作者"
+  },
+  "donationDescription": {
+    "message": "感谢您使用避错插件！您的支持将帮助我们持续改进和更新。"
+  },
+  "paypal": {
+    "message": "PayPal"
+  },
+  "wechat": {
+    "message": "微信"
+  },
+  "bitcoin": {
+    "message": "Bitcoin"
+  },
+  "paypalDescription": {
+    "message": "通过 PayPal 支持开发"
+  },
+  "paypalNote": {
+    "message": "点击上方按钮跳转到 PayPal 进行捐赠"
+  },
+  "goToPayPal": {
+    "message": "前往 PayPal"
+  },
+  "wechatDescription": {
+    "message": "微信扫码支持"
+  },
+  "wechatNote": {
+    "message": "使用微信扫一扫完成捐赠"
+  },
+  "wechatQRCode": {
+    "message": "微信收款码"
+  },
+  "bitcoinDescription": {
+    "message": "比特币地址"
+  },
+  "bitcoinNote": {
+    "message": "复制上方地址到您的比特币钱包"
+  },
+  "copyAddress": {
+    "message": "复制地址"
+  },
+  "copyError": {
+    "message": "复制失败，请手动复制"
+  }
+}

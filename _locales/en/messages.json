@@ -1,0 +1,237 @@
+{
+  "appName": {
+    "message": "AvoidWrong"
+  },
+  "appDescription": {
+    "message": "If I know where I'm going to die, I would never go there"
+  },
+  "generalSettings": {
+    "message": "General Settings"
+  },
+  "dailySettings": {
+    "message": "Daily Settings"
+  },
+  "holidaySettings": {
+    "message": "Holiday Settings"
+  },
+  "addRule": {
+    "message": "Add Rule"
+  },
+  "ruleName": {
+    "message": "Rule Name"
+  },
+  "websites": {
+    "message": "Websites"
+  },
+  "timeWindow": {
+    "message": "Time Window"
+  },
+  "timeTo": {
+    "message": "to"
+  },
+  "accessFrequency": {
+    "message": "Access Frequency"
+  },
+  "perHour": {
+    "message": "/hour"
+  },
+  "dailyDuration": {
+    "message": "Daily Duration"
+  },
+  "minutes": {
+    "message": "minutes"
+  },
+  "reminderMessages": {
+    "message": "Reminder Messages"
+  },
+  "addMessage": {
+    "message": "Add Message"
+  },
+  "import": {
+    "message": "Import"
+  },
+  "export": {
+    "message": "Export"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "blockedTitle": {
+    "message": "Access Restricted"
+  },
+  "blockedMessage": {
+    "message": "Avoid this website, focus on the right things"
+  },
+  "closeTab": {
+    "message": "Close Tab"
+  },
+  "continueAccess": {
+    "message": "Continue Access"
+  },
+  "generalRule": {
+    "message": "General Rule"
+  },
+  "dailyRules": {
+    "message": "Daily Rules"
+  },
+  "holidayRules": {
+    "message": "Holiday Rules"
+  },
+  "websitesPlaceholder": {
+    "message": "One website per line, supports wildcards"
+  },
+  "reminderPlaceholder": {
+    "message": "Enter reminder text"
+  },
+  "confirm": {
+    "message": "Confirm"
+  },
+  "weekdaysLabel": {
+    "message": "Active Days"
+  },
+  "dateStart": {
+    "message": "Start Date"
+  },
+  "dateEnd": {
+    "message": "End Date"
+  },
+  "fetchHolidays": {
+    "message": "Fetch Holidays"
+  },
+  "exportTitle": {
+    "message": "Export Rule"
+  },
+  "importTitle": {
+    "message": "Import Rule"
+  },
+  "importError": {
+    "message": "Import failed: JSON format error"
+  },
+  "deleteConfirm": {
+    "message": "Are you sure you want to delete this rule?"
+  },
+  "deleteReminderConfirm": {
+    "message": "Are you sure you want to delete this reminder?"
+  },
+  "fetchingHolidays": {
+    "message": "Fetching"
+  },
+  "yearHolidays": {
+    "message": "year holidays information"
+  },
+  "dataManagement": {
+    "message": "Access Data Management"
+  },
+  "clearDataBtn": {
+    "message": "Clear Today's Access Data"
+  },
+  "clearDataInfo": {
+    "message": "After clearing, all restricted website access counts will be reset to zero and counting will restart"
+  },
+  "clearDataSuccess": {
+    "message": "Access data cleared successfully"
+  },
+  "clearDataError": {
+    "message": "Failed to clear data"
+  },
+  "clearingData": {
+    "message": "Clearing..."
+  },
+  "textInput": {
+    "message": "Text Input"
+  },
+  "fileImport": {
+    "message": "File Import"
+  },
+  "selectFile": {
+    "message": "Click to select file or drag file here"
+  },
+  "noFileSelected": {
+    "message": "No file selected"
+  },
+  "downloadSuccess": {
+    "message": "File downloaded successfully"
+  },
+  "copySuccess": {
+    "message": "Copied to clipboard"
+  },
+  "importSuccess": {
+    "message": "Import successful"
+  },
+  "noImportData": {
+    "message": "Please enter or select data to import"
+  },
+  "fileReadError": {
+    "message": "Failed to read file"
+  },
+  "invalidFile": {
+    "message": "Please select a JSON file"
+  },
+  "exportPreview": {
+    "message": "Rule Data Preview:"
+  },
+  "copyToClipboard": {
+    "message": "Copy to Clipboard"
+  },
+  "downloadJSON": {
+    "message": "Download JSON File"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "confirmImport": {
+    "message": "Confirm Import"
+  },
+
+  "supportAuthor": {
+    "message": "Support Author"
+  },
+  "donationDescription": {
+    "message": "Thank you for using AvoidWrong! Your support helps us continue improving and updating."
+  },
+  "paypal": {
+    "message": "PayPal"
+  },
+  "wechat": {
+    "message": "WeChat"
+  },
+  "bitcoin": {
+    "message": "Bitcoin"
+  },
+  "paypalDescription": {
+    "message": "Support development via PayPal"
+  },
+  "paypalNote": {
+    "message": "Click the button above to go to PayPal for donation"
+  },
+  "goToPayPal": {
+    "message": "Go to PayPal"
+  },
+  "wechatDescription": {
+    "message": "Scan with WeChat to support"
+  },
+  "wechatNote": {
+    "message": "Use WeChat Scan to complete donation"
+  },
+  "wechatQRCode": {
+    "message": "WeChat QR Code"
+  },
+  "bitcoinDescription": {
+    "message": "Bitcoin Address"
+  },
+  "bitcoinNote": {
+    "message": "Copy the address above to your Bitcoin wallet"
+  },
+  "copyAddress": {
+    "message": "Copy Address"
+  },
+  "copyError": {
+    "message": "Copy failed, please copy manually"
+  }
+}

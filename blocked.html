@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>访问受限 - 自律助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .blocked-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #f72585;
+        }
+
+        h1 {
+            color: #212529;
+            margin-bottom: 16px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .reminder {
+            color: #6c757d;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .url-info {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-family: monospace;
+            word-break: break-all;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .rule-info {
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 14px;
+            color: #495057;
+        }
+
+        .rule-info h3 {
+            margin-bottom: 8px;
+            color: #212529;
+            font-size: 16px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 120px;
+            min-height: 44px;
+        }
+
+        .btn-close {
+            background: #f72585;
+            color: white;
+        }
+
+        .btn-close:hover {
+            background: #e1156d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(247, 37, 133, 0.3);
+        }
+
+        .btn-continue {
+            background: #4361ee;
+            color: white;
+        }
+
+        .btn-continue:hover {
+            background: #3a56d4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+
+        .stats {
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .time-remaining {
+            font-weight: 600;
+            color: #f72585;
+        }
+
+        @media (max-width: 480px) {
+            .actions {
+                flex-direction: column;
+            }
+
+            .blocked-container {
+                padding: 24px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* 无障碍支持 */
+        .btn:focus-visible {
+            outline: 2px solid #4361ee;
+            outline-offset: 2px;
+        }
+
+        /* 高对比度支持 */
+        @media (prefers-contrast: high) {
+            body {
+                background: #000;
+            }
+
+            .blocked-container {
+                background: #fff;
+                border: 2px solid #000;
+            }
+
+            .url-info, .rule-info {
+                background: #f0f0f0;
+                border: 1px solid #000;
+            }
+        }
+
+        /* 减少动画支持 */
+        @media (prefers-reduced-motion: reduce) {
+            .btn {
+                transition: none;
+            }
+
+            .btn:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="blocked-container">
+    <div class="icon">⏰</div>
+    <h1 id="title">访问受限</h1>
+    <div class="reminder" id="reminder">加载中...</div>
+    <div class="url-info" id="urlInfo">被限制的网站: 加载中...</div>
+    <div class="rule-info" id="ruleInfo" style="display: none;">
+        <h3>触发规则</h3>
+        <div id="ruleDetails"></div>
+    </div>
+    <div class="stats" id="stats" style="display: none;">
+        下次可访问时间: <span class="time-remaining" id="timeRemaining"></span>
+    </div>
+    <div class="actions">
+        <button class="btn btn-close" id="closeTab">关闭页签</button>
+        <button class="btn btn-continue" id="continueAccess">继续访问</button>
+    </div>
+</div>
+
+<script src="blocked.js"></script>
+</body>
+</html>

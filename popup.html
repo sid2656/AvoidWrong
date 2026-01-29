@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="appName">避错</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1 class="title" data-i18n="appName">避错</h1>
+        <div class="header-actions">
+            <button class="btn-support" id="supportBtn">赞助作者</button>
+            <div class="language-switcher">
+                <button id="langZh" class="lang-btn active">中文</button>
+                <button id="langEn" class="lang-btn">English</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="general">通用配置</button>
+        <button class="tab-btn" data-tab="daily">日常配置</button>
+        <button class="tab-btn" data-tab="holiday">节日配置</button>
+    </nav>
+
+    <main class="tab-content">
+        <!-- 通用配置 -->
+        <div id="general" class="tab-pane active">
+            <div class="rules-container">
+                <div class="rule-card" data-rule-id="general-default">
+                    <div class="rule-header">
+                        <h3>通用规则</h3>
+                        <div class="rule-actions">
+                            <button class="btn-secondary export-btn">导出</button>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="form-group">
+                            <label>网站列表 (支持通配符)</label>
+                            <textarea class="websites-input" placeholder="例如: *.youtube.com&#10;*.tiktok.com&#10;*.netflix.com">
+                            </textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>时间窗口</label>
+                                <div class="time-inputs">
+                                    <input type="time" class="time-start" value="00:00">
+                                    <span>至</span>
+                                    <input type="time" class="time-end" value="23:59">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>访问频次</label>
+                                <div class="frequency-input">
+                                    <input type="number" class="frequency" value="0" min="0">
+                                    <span>次/小时</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>每日时长</label>
+                                <div class="duration-input">
+                                    <input type="number" class="duration" value="60" min="1">
+                                    <span>分钟</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 日常配置 -->
+        <div id="daily" class="tab-pane">
+            <div class="section-header">
+                <h3>日常规则配置</h3>
+                <button class="btn-primary add-rule-btn">添加规则</button>
+            </div>
+            <div class="rules-container" id="daily-rules">
+                <!-- 动态添加的日常规则 -->
+            </div>
+        </div>
+
+        <!-- 节日配置 -->
+        <div id="holiday" class="tab-pane">
+            <div class="section-header">
+                <h3>节日规则配置</h3>
+                <button class="btn-primary add-rule-btn">添加规则</button>
+            </div>
+            <div class="rules-container" id="holiday-rules">
+                <!-- 动态添加的节日规则 -->
+            </div>
+        </div>
+    </main>
+    <!-- 在提醒文字配置之前添加这个部分 -->
+    <section class="clear-data-section">
+        <div class="section-header">
+            <h3>访问数据管理</h3>
+            <button class="btn-warning clear-data-btn" id="clearDataBtn">一键清空当日访问数据</button>
+        </div>
+        <div class="clear-data-info">
+            <p>清空后所有受限网站的访问计数将归零，重新开始统计</p>
+        </div>
+    </section>
+
+    <!-- 提醒文字配置 -->
+    <section class="reminders-section">
+        <div class="section-header">
+            <h3>提醒文字配置</h3>
+            <button class="btn-secondary add-message-btn">添加提醒</button>
+        </div>
+        <div class="reminders-list" id="reminders-list">
+            <div class="reminder-item">
+                <input type="text" class="reminder-input" value="你的短期目标还记得吗？">
+                <button class="btn-danger delete-reminder-btn">删除</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 规则模板 -->
+    <template id="rule-template">
+        <div class="rule-card">
+            <div class="rule-header">
+                <input type="text" class="rule-name-input" placeholder="规则名称">
+                <div class="rule-actions">
+                    <button class="btn-secondary import-btn">导入</button>
+                    <button class="btn-secondary export-btn">导出</button>
+                    <button class="btn-danger delete-btn">删除</button>
+                </div>
+            </div>
+            <div class="rule-content">
+                <div class="form-group">
+                    <label>网站列表 (支持通配符)</label>
+                    <textarea class="websites-input" placeholder="每行一个网站，支持通配符"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>时间窗口</label>
+                        <div class="time-inputs">
+                            <input type="time" class="time-start" value="00:00">
+                            <span>至</span>
+                            <input type="time" class="time-end" value="23:59">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>访问频次</label>
+                        <div class="frequency-input">
+                            <input type="number" class="frequency" value="0" min="0">
+                            <span>次/小时</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>每日时长</label>
+                        <div class="duration-input">
+                            <input type="number" class="duration" value="60" min="1">
+                            <span>分钟</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 日常规则特有的星期选择 -->
+                <div class="weekdays-selector daily-only">
+                    <label>生效日期</label>
+                    <div class="weekdays">
+                        <label><input type="checkbox" name="weekday" value="1" checked> 周一</label>
+                        <label><input type="checkbox" name="weekday" value="2" checked> 周二</label>
+                        <label><input type="checkbox" name="weekday" value="3" checked> 周三</label>
+                        <label><input type="checkbox" name="weekday" value="4" checked> 周四</label>
+                        <label><input type="checkbox" name="weekday" value="5" checked> 周五</label>
+                        <label><input type="checkbox" name="weekday" value="6" checked> 周六</label>
+                        <label><input type="checkbox" name="weekday" value="0" checked> 周日</label>
+                    </div>
+                </div>
+                <!-- 节日规则特有的日期选择 -->
+                <div class="date-range-selector holiday-only">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>开始日期</label>
+                            <input type="date" class="date-start">
+                        </div>
+                        <div class="form-group">
+                            <label>结束日期</label>
+                            <input type="date" class="date-end">
+                        </div>
+                    </div>
+                    <button class="btn-secondary fetch-holiday-btn">获取节假日</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>
+
+
+<!-- 导出模态框 -->
+<div id="exportModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="export-modal-title">导出规则</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="export-preview">
+                <label>规则数据预览：</label>
+                <textarea id="export-textarea" readonly placeholder="导出的规则数据将显示在这里..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" id="export-modal-copy">复制到剪贴板</button>
+            <button class="btn-secondary" id="export-modal-download">下载JSON文件</button>
+            <button class="btn-primary" id="export-modal-close">关闭</button>
+        </div>
+    </div>
+</div>
+
+<!-- 导入模态框 -->
+<div id="importModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="import-modal-title">导入规则</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="import-options">
+                <div class="option-tabs">
+                    <button class="option-tab active" data-option="text">文本输入</button>
+                    <button class="option-tab" data-option="file">文件导入</button>
+                </div>
+
+                <div class="option-content">
+                    <!-- 文本输入区域 -->
+                    <div class="text-input-section option-section active">
+                        <textarea id="import-textarea" placeholder="粘贴JSON数据..."></textarea>
+                    </div>
+
+                    <!-- 文件输入区域 -->
+                    <div class="file-input-section option-section">
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">点击选择文件或拖拽文件到这里</div>
+                            <input type="file" id="fileInput" accept=".json" style="display: none;">
+                            <div class="file-name" id="fileName">未选择文件</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" id="import-modal-cancel">取消</button>
+            <button class="btn-primary" id="import-modal-confirm">确认导入</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- 新增：捐赠模态框 -->
+<div id="donationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="donation-modal-title">赞助作者</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="donation-message">
+                <p id="donation-description">感谢您使用避错插件！您的支持将帮助我们持续改进和更新。</p>
+            </div>
+
+            <div class="donation-tabs">
+                <button class="donation-tab active" data-method="paypal">
+                    <span class="donation-icon">💰</span>
+                    <span class="donation-text">PayPal</span>
+                </button>
+                <button class="donation-tab" data-method="wechat">
+                    <span class="donation-icon">💬</span>
+                    <span class="donation-text">微信</span>
+                </button>
+                <button class="donation-tab" data-method="btc">
+                    <span class="donation-icon">₿</span>
+                    <span class="donation-text">Bitcoin</span>
+                </button>
+            </div>
+
+            <div class="donation-content">
+                <!-- PayPal 内容 -->
+                <div class="donation-method active" id="paypal-content">
+                    <div class="method-description">
+                        <p>通过 PayPal 支持开发</p>
+                    </div>
+                    <div class="method-action">
+                        <a href="https://paypal.me/sid2656" target="_blank" class="donation-action-btn">
+                            <span>前往 PayPal</span>
+                        </a>
+                    </div>
+                    <div class="method-note">
+                        <p>点击上方按钮跳转到 PayPal 进行捐赠</p>
+                    </div>
+                </div>
+
+                <!-- 微信内容 -->
+                <div class="donation-method" id="wechat-content">
+                    <div class="method-action">
+                        <div class="qrcode-container">
+                            <div class="qrcode-placeholder">
+                                <span>微信收款码</span>
+                                <img width="120" src="/imgs/mm_collect_q.png"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BTC 内容 -->
+                <div class="donation-method" id="btc-content">
+                    <div class="method-description">
+                        <p>比特币地址</p>
+                    </div>
+                    <div class="method-action">
+                        <div class="crypto-address">
+                            <code class="address-code" id="btc-address"></code>
+                            <button class="copy-address-btn" data-address="">
+                                <span>复制地址</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="method-note">
+                        <p>复制上方地址到您的比特币钱包</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-primary" id="donation-modal-close">关闭</button>
+        </div>
+    </div>
+</div>
+
+<!-- 隐藏的下载链接 -->
+<a id="downloadLink" style="display: none;"></a>
+
+<script src="popup.js"></script>
+</body>
+</html>

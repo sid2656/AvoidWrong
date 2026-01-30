@@ -1,4 +1,22 @@
 {
+  "blockReason": {
+    "message": "Block Reason"
+  },
+  "durationExceeded": {
+    "message": "Daily duration exceeded"
+  },
+  "frequencyExceeded": {
+    "message": "Access frequency exceeded"
+  },
+  "saving": {
+    "message": "Saving"
+  },
+  "saveSuccess": {
+    "message": "Rule saved successfully"
+  },
+  "saveError": {
+    "message": "Save failed"
+  },
   "appName": {
     "message": "AvoidWrong"
   },

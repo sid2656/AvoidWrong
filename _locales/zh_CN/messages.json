@@ -1,4 +1,22 @@
 {
+  "blockReason": {
+    "message": "拦截原因"
+  },
+  "durationExceeded": {
+    "message": "每日时长超限"
+  },
+  "frequencyExceeded": {
+    "message": "访问频次超限"
+  },
+  "saving": {
+    "message": "保存中"
+  },
+  "saveSuccess": {
+    "message": "规则保存成功"
+  },
+  "saveError": {
+    "message": "保存失败"
+  },
   "appName": {
     "message": "避错"
   },

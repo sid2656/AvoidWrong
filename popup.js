@@ -13,7 +13,50 @@ class SelfControlPopup {
         this.updateUIForLanguage();
     }
 
+    // 在设置页面中添加时长统计显示
+    addDurationStats() {
+        const statsHTML = `
+            <section class="stats-section">
+                <div class="section-header">
+                    <h3>今日使用统计</h3>
+                    <button class="btn-secondary" id="refreshStats">刷新</button>
+                </div>
+                <div class="stats-list" id="statsList">
+                    <div class="stats-item">
+                        <span class="stats-label">加载中...</span>
+                    </div>
+                </div>
+            </section>
+        `;
+
+        // 添加到清空数据部分之前
+        const clearDataSection = document.querySelector('.clear-data-section');
+        if (clearDataSection) {
+            clearDataSection.insertAdjacentHTML('beforebegin', statsHTML);
+        }
+    }
+
+    // 获取统计数据的消息处理
+    async getStats() {
+        try {
+            const response = await new Promise((resolve) => {
+                chrome.runtime.sendMessage({action: 'getStats'}, resolve);
+            });
+
+            this.updateStatsDisplay(response.stats);
+        } catch (error) {
+            console.error('获取统计失败:', error);
+        }
+    }
+
     bindEvents() {
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('save-btn')) {
+                this.saveSingleRule(e.target.closest('.rule-card'));
+            }
+            // 其他按钮事件...
+        });
 
         // 赞助按钮事件
         document.getElementById('supportBtn').addEventListener('click', () => {
@@ -117,6 +160,42 @@ class SelfControlPopup {
         // 保存设置
         document.addEventListener('input', () => this.debounceSave());
         document.addEventListener('change', () => this.debounceSave());
+    }
+    // 添加保存单个规则的方法
+    async saveSingleRule(ruleElement) {
+        const saveBtn = ruleElement.querySelector('.save-btn');
+        const originalText = saveBtn.textContent;
+
+        try {
+            // 显示保存中状态
+            saveBtn.classList.add('saving');
+            saveBtn.textContent = this.currentLanguage === 'zh_CN' ? '保存中' : 'Saving';
+            saveBtn.disabled = true;
+
+            // 获取当前规则数据
+            const ruleData = this.getRuleData(ruleElement);
+
+            // 保存到存储
+            await this.saveSettings();
+
+            // 显示成功提示
+            this.showNotification(
+                this.currentLanguage === 'zh_CN' ? '规则保存成功' : 'Rule saved successfully',
+                'success'
+            );
+
+        } catch (error) {
+            console.error('保存规则失败:', error);
+            this.showNotification(
+                this.currentLanguage === 'zh_CN' ? '保存失败' : 'Save failed',
+                'error'
+            );
+        } finally {
+            // 恢复按钮状态
+            saveBtn.classList.remove('saving');
+            saveBtn.textContent = originalText;
+            saveBtn.disabled = false;
+        }
     }
 
     switchOptionTab(clickedTab) {
@@ -544,6 +623,11 @@ class SelfControlPopup {
     }
 
     updateRuleCardLanguage(ruleCard, t) {
+
+        // 更新保存按钮
+        const saveBtn = ruleCard.querySelector('.save-btn');
+        if (saveBtn) saveBtn.textContent = t.save;
+
         // 更新规则名称输入框占位符
         const nameInput = ruleCard.querySelector('.rule-name-input');
         if (nameInput && !nameInput.value) {
@@ -736,6 +820,10 @@ class SelfControlPopup {
     getTranslations() {
         return {
             zh_CN: {
+                save: '保存',
+                saving: '保存中',
+                saveSuccess: '规则保存成功',
+                saveError: '保存失败',
                 appName: '避错',
                 appDescription: "如果我知道会死在哪里，那么我一辈子都不会去到那里",
                 generalSettings: '通用配置',
@@ -815,6 +903,10 @@ class SelfControlPopup {
                 close: '关闭'
             },
             en: {
+                save: 'Save',
+                saving: 'Saving',
+                saveSuccess: 'Rule saved successfully',
+                saveError: 'Save failed',
                 appName: 'AvoidWrong',
                 appDescription: "If I know where I'm going to die, I would never go there",
                 generalSettings: 'General Settings',
@@ -1114,10 +1206,14 @@ class SelfControlPopup {
     async saveSettings() {
         try {
             const settings = this.getSettings();
+            console.log('正在保存设置到存储...', settings);
+
             await chrome.storage.sync.set({ selfControlSettings: settings });
 
             // 通知背景脚本更新规则
             chrome.runtime.sendMessage({ action: 'updateRules', settings });
+
+            console.log('设置保存成功');
         } catch (error) {
             console.error('保存设置失败:', error);
         }

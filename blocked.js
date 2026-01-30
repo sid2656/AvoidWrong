@@ -90,7 +90,13 @@ class BlockedPage {
                 generalRule: '通用规则',
                 dailyRule: '日常规则',
                 holidayRule: '节日规则',
-                unknownRule: '未知规则'
+                unknownRule: '未知规则',
+
+                blockReason: '拦截原因',
+                durationExceeded: '每日时长超限',
+                frequencyExceeded: '访问频次超限',
+                dailyDuration: '今日时长',
+                minutes: '分钟'
             },
             en: {
                 appName: 'AvoidWrong',
@@ -109,7 +115,13 @@ class BlockedPage {
                 generalRule: 'General Rule',
                 dailyRule: 'Daily Rule',
                 holidayRule: 'Holiday Rule',
-                unknownRule: 'Unknown Rule'
+                unknownRule: 'Unknown Rule',
+
+                blockReason: 'Block Reason',
+                durationExceeded: 'Daily duration exceeded',
+                frequencyExceeded: 'Access frequency exceeded',
+                dailyDuration: 'Today\'s Duration',
+                minutes: 'minutes'
             }
         };
     }
@@ -150,8 +162,17 @@ class BlockedPage {
                 detailsHtml += `<div><strong>${t.timeWindow}:</strong> ${this.blockData.timeStart} - ${this.blockData.timeEnd}</div>`;
             }
 
-            if (this.blockData.frequency && this.blockData.currentCount) {
-                detailsHtml += `<div><strong>${t.accessFrequency}:</strong> ${this.blockData.currentCount}/${this.blockData.frequency}</div>`;
+            // 显示拦截原因
+            if (this.blockData.blockReason === 'duration') {
+                detailsHtml += `<div><strong>${t.blockReason}:</strong> ${t.durationExceeded}</div>`;
+                if (this.blockData.currentDuration && this.blockData.duration) {
+                    detailsHtml += `<div><strong>${t.dailyDuration}:</strong> ${this.blockData.currentDuration}/${this.blockData.duration} ${t.minutes}</div>`;
+                }
+            } else {
+                detailsHtml += `<div><strong>${t.blockReason}:</strong> ${t.frequencyExceeded}</div>`;
+                if (this.blockData.currentCount && this.blockData.frequency) {
+                    detailsHtml += `<div><strong>${t.accessFrequency}:</strong> ${this.blockData.currentCount}/${this.blockData.frequency}</div>`;
+                }
             }
 
             ruleDetails.innerHTML = detailsHtml;

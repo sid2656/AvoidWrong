@@ -914,3 +914,41 @@ textarea:focus-visible {
     }
 }
 
+/* 保存按钮样式 */
+.save-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    min-height: 36px;
+    font-weight: 500;
+}
+
+.save-btn:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}
+
+.save-btn.saving {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.save-btn.saving::after {
+    content: '...';
+    animation: savingDots 1.5s infinite;
+}
+
+@keyframes savingDots {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
